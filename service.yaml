@@ -9,4 +9,4 @@ spec:
   ports:
     - port: 5034
       targetPort: 5034
-      nodePort: 30007
+      nodePort: 30008
