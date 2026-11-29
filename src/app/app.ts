@@ -23,7 +23,7 @@ export class App implements OnInit {
 
   getCars(): void {
     this.carData = this._HttpClient.get<any[]>(
-      'http://car-site-srv:30007/car'
+      'http://18.206.169.148:30007/car'
     );
   }
 }
