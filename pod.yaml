@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: carsite-webapp-demo
+  labels:
+    app: carsite-webapp-demo
+spec:
+  containers:
+    - name: carsite-webapp-demo
+      image: pibewiro55/carsite-webapp-demo:1.0.0
+      imagePullPolicy: Always

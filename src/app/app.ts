@@ -1,12 +1,29 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { Component, OnInit, signal } from '@angular/core';
+import { Observable } from 'rxjs';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [CommonModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
+export class App implements OnInit {
+
   protected readonly title = signal('carsite-webapp-demo');
+
+  public carData!: Observable<any[]>;
+
+  constructor(private _HttpClient: HttpClient) {}
+
+  ngOnInit(): void {
+    this.getCars();
+  }
+
+  getCars(): void {
+    this.carData = this._HttpClient.get<any[]>(
+      'http://car-site-srv:30007/car'
+    );
+  }
 }
